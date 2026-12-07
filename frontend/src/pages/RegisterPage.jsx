@@ -23,7 +23,7 @@ function RegisterPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/profile" replace />;
   }
 
   const handleChange = (e) => {
@@ -61,7 +61,7 @@ function RegisterPage() {
         email: trimmedEmail,
         password: formData.password
       });
-      navigate('/dashboard', { replace: true });
+      navigate('/profile', { replace: true });
     } catch (err) {
       setError(getApiErrorMessage(err, 'Registration failed. Please try again.'));
     } finally {

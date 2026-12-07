@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import { verifyApiKey } from './middleware/apiKeyMiddleware.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 import authRoutes from './routes/authRoutes.js';
+import profileRoutes from './routes/profileRoutes.js';
 
 const app = express();
 
@@ -39,6 +40,9 @@ app.get('/api/health', (_req, res) => {
 
 // Module A: Student Authentication (API Key + HTTP-only JWT Cookie)
 app.use('/api/auth', verifyApiKey, authRoutes);
+
+// Module B: Student Profile
+app.use('/api/profile', verifyApiKey, profileRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

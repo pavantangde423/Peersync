@@ -3,6 +3,7 @@ import ProtectedRoute from './components/common/ProtectedRoute.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import LandingPage from './pages/LandingPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
+import ProfileSetupPage from './pages/ProfileSetupPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 
 /**
@@ -15,6 +16,14 @@ function App() {
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <ProfileSetupPage />
+          </ProtectedRoute>
+        }
+      />
       <Route
         path="/dashboard"
         element={
