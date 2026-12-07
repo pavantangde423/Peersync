@@ -114,19 +114,19 @@ function SubjectTagSelector({
       </div>
 
       {/* Custom Subject Entry */}
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row">
         <input
           type="text"
           value={customSubject}
           onChange={(e) => setCustomSubject(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Add another subject (e.g. Linear Algebra)"
-          className="flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none"
+          className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none"
         />
         <button
           type="button"
           onClick={() => addSubject(customSubject)}
-          className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-50"
+          className="inline-flex items-center justify-center gap-1 rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-50"
         >
           <Plus className="h-3.5 w-3.5" />
           Add

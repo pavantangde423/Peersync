@@ -7,22 +7,28 @@ import {
   Building2,
   CheckCircle2,
   Clock,
+  Compass,
   Edit3,
   GraduationCap,
+  MessageSquare,
   ShieldCheck,
   Sparkles,
   Target,
   UserPlus,
+  Users,
   X
 } from 'lucide-react';
 import Navbar from '../components/common/Navbar.jsx';
 import Footer from '../components/common/Footer.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { getMyProfileApi } from '../api/profileApi.js';
+import { getMyConnectionsApi } from '../api/connectionApi.js';
+import { getConversationsApi } from '../api/chatApi.js';
 import { getApiErrorMessage } from '../api/axiosClient.js';
 
 /**
- * Protected Student Dashboard displaying live Student Profile, Skills, and Availability from MongoDB.
+ * Protected Student Dashboard displaying live profile, skills, availability,
+ * connection counts, and a prominent Browse Profiles button.
  */
 function DashboardPage() {
   const { user } = useAuth();
@@ -30,24 +36,42 @@ function DashboardPage() {
   const [profile, setProfile] = useState(null);
   const [skills, setSkills] = useState(null);
   const [availability, setAvailability] = useState(null);
+  const [connections, setConnections] = useState({
+    incoming: [],
+    sent: [],
+    partners: []
+  });
+  const [conversations, setConversations] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
-  const [bannerMessage, setBannerMessage] = useState(location.state?.profileMessage || '');
+  const [bannerMessage, setBannerMessage] = useState(
+    location.state?.profileMessage || ''
+  );
 
   useEffect(() => {
     let isMounted = true;
 
-    const loadProfile = async () => {
+    const loadDashboardData = async () => {
       try {
-        const data = await getMyProfileApi();
-        if (isMounted) {
-          setProfile(data.exists ? data.profile : null);
-          setSkills(data.skills || null);
-          setAvailability(data.availability || null);
-        }
+        const [profileData, connectionData, conversationData] = await Promise.all([
+          getMyProfileApi(),
+          getMyConnectionsApi(),
+          getConversationsApi()
+        ]);
+        if (!isMounted) return;
+
+        setProfile(profileData.exists ? profileData.profile : null);
+        setSkills(profileData.skills || null);
+        setAvailability(profileData.availability || null);
+        setConnections({
+          incoming: connectionData.incoming || [],
+          sent: connectionData.sent || [],
+          partners: connectionData.partners || []
+        });
+        setConversations(conversationData.conversations || []);
       } catch (err) {
         if (isMounted) {
-          setError(getApiErrorMessage(err, 'Unable to load profile summary.'));
+          setError(getApiErrorMessage(err, 'Unable to load dashboard summary.'));
         }
       } finally {
         if (isMounted) {
@@ -56,7 +80,7 @@ function DashboardPage() {
       }
     };
 
-    loadProfile();
+    loadDashboardData();
     return () => {
       isMounted = false;
     };
@@ -86,7 +110,7 @@ function DashboardPage() {
           </div>
         )}
 
-        {/* Welcome Header */}
+        {/* Welcome Header with Browse Profiles CTA */}
         <div className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -97,24 +121,80 @@ function DashboardPage() {
               <h1 className="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">
                 Welcome, {profile?.name || user?.name}
               </h1>
-              <p className="mt-1 text-sm text-slate-600">{profile?.email || user?.email}</p>
+              <p className="mt-1 text-sm text-slate-600">
+                {profile?.email || user?.email}
+              </p>
             </div>
 
+            <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+              <Link
+                to="/browse"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-200 transition-all hover:from-indigo-700 hover:to-purple-700 sm:w-auto"
+              >
+                <Compass className="h-4 w-4" />
+                Browse Profiles
+              </Link>
+
+              <Link
+                to="/connections"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-white px-4 py-2.5 text-sm font-semibold text-indigo-700 transition-colors hover:bg-indigo-50 sm:w-auto"
+              >
+                <Users className="h-4 w-4" />
+                Connections
+                {connections.incoming.length > 0 && (
+                  <span className="rounded-full bg-purple-600 px-2 py-0.5 text-xs font-bold text-white">
+                    {connections.incoming.length}
+                  </span>
+                )}
+              </Link>
+
+              <Link
+                to="/profile"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 sm:w-auto"
+              >
+                {profile ? (
+                  <>
+                    <Edit3 className="h-4 w-4" />
+                    Edit Profile &amp; Skills
+                  </>
+                ) : (
+                  <>
+                    <UserPlus className="h-4 w-4" />
+                    Complete Profile &amp; Skills
+                  </>
+                )}
+              </Link>
+            </div>
+          </div>
+
+          {/* Quick Connection Stats */}
+          <div className="mt-6 grid grid-cols-1 gap-3 border-t border-slate-100 pt-5 sm:grid-cols-3">
             <Link
-              to="/profile"
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700"
+              to="/connections"
+              className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 transition-colors hover:border-indigo-200 hover:bg-indigo-50/40"
             >
-              {profile ? (
-                <>
-                  <Edit3 className="h-4 w-4" />
-                  Edit Profile &amp; Skills
-                </>
-              ) : (
-                <>
-                  <UserPlus className="h-4 w-4" />
-                  Complete Profile &amp; Skills
-                </>
-              )}
+              <p className="text-xl font-extrabold text-indigo-700">
+                {connections.incoming.length}
+              </p>
+              <p className="text-xs font-medium text-slate-600">Incoming Requests</p>
+            </Link>
+            <Link
+              to="/connections"
+              className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 transition-colors hover:border-indigo-200 hover:bg-indigo-50/40"
+            >
+              <p className="text-xl font-extrabold text-amber-600">
+                {connections.sent.length}
+              </p>
+              <p className="text-xs font-medium text-slate-600">Sent Requests</p>
+            </Link>
+            <Link
+              to="/connections"
+              className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 transition-colors hover:border-indigo-200 hover:bg-indigo-50/40"
+            >
+              <p className="text-xl font-extrabold text-emerald-600">
+                {connections.partners.length}
+              </p>
+              <p className="text-xs font-medium text-slate-600">Connected Partners</p>
             </Link>
           </div>
         </div>
@@ -124,7 +204,9 @@ function DashboardPage() {
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div className="flex items-center gap-2">
               <GraduationCap className="h-5 w-5 text-indigo-600" />
-              <h2 className="text-lg font-bold text-slate-900">Student Profile Summary</h2>
+              <h2 className="text-lg font-bold text-slate-900">
+                Student Profile Summary
+              </h2>
             </div>
             {profile && (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
@@ -173,7 +255,8 @@ function DashboardPage() {
                       {profile.college}
                     </p>
                     <p className="text-sm text-slate-600">
-                      {profile.course} &middot; {profile.department} &middot; {profile.semester}
+                      {profile.course} &middot; {profile.department} &middot;{' '}
+                      {profile.semester}
                     </p>
                   </div>
                 </div>
@@ -341,6 +424,53 @@ function DashboardPage() {
             )}
           </div>
         )}
+
+        {/* Recent Conversations (Accepted Partners Only) */}
+        <div className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="flex items-center gap-2">
+              <MessageSquare className="h-5 w-5 text-indigo-600" />
+              <h2 className="text-lg font-bold text-slate-900">
+                Accepted Partner Chats
+              </h2>
+            </div>
+            <Link
+              to="/chat"
+              className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+            >
+              Open Chat
+            </Link>
+          </div>
+
+          {conversations.length === 0 ? (
+            <p className="mt-4 text-sm text-slate-600">
+              No chats are open yet. Send a connection request or accept an incoming
+              request to start chatting in real time.
+            </p>
+          ) : (
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {conversations.slice(0, 4).map((conv) => (
+                <Link
+                  key={conv.partnerId}
+                  to={`/chat/${conv.partnerId}`}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-4 transition-colors hover:border-indigo-200 hover:bg-indigo-50/40"
+                >
+                  <div className="min-w-0">
+                    <p className="font-semibold text-slate-900">
+                      {conv.profile?.name || 'Learning Partner'}
+                    </p>
+                    <p className="truncate text-xs text-slate-500">
+                      {conv.lastMessage?.content || 'Connected — click to start chatting'}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700">
+                    Chat
+                  </span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
       </main>
       <Footer />
     </div>

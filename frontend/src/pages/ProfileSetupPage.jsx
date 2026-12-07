@@ -300,7 +300,7 @@ function ProfileSetupPage() {
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm sm:p-8">
+        <div className="rounded-2xl border border-indigo-100 bg-white p-4 shadow-sm sm:p-8">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-16">
               <div className="h-9 w-9 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
@@ -710,17 +710,17 @@ function ProfileSetupPage() {
                 </div>
               </section>
 
-              <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-6">
+              <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-end">
                 <Link
                   to="/dashboard"
-                  className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+                  className="w-full rounded-xl border border-slate-200 px-5 py-2.5 text-center text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 sm:w-auto"
                 >
                   Cancel
                 </Link>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-200 transition-all hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-200 transition-all hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 >
                   <Save className="h-4 w-4" />
                   {isSaving

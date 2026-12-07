@@ -1,8 +1,11 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './components/common/ProtectedRoute.jsx';
+import ChatPage from './pages/ChatPage.jsx';
+import ConnectionsPage from './pages/ConnectionsPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import LandingPage from './pages/LandingPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
+import MatchesPage from './pages/MatchesPage.jsx';
 import ProfileSetupPage from './pages/ProfileSetupPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 
@@ -21,6 +24,38 @@ function App() {
         element={
           <ProtectedRoute>
             <ProfileSetupPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/browse"
+        element={
+          <ProtectedRoute>
+            <MatchesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/connections"
+        element={
+          <ProtectedRoute>
+            <ConnectionsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/chat"
+        element={
+          <ProtectedRoute>
+            <ChatPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/chat/:partnerId"
+        element={
+          <ProtectedRoute>
+            <ChatPage />
           </ProtectedRoute>
         }
       />

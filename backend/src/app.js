@@ -5,6 +5,9 @@ import { verifyApiKey } from './middleware/apiKeyMiddleware.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 import authRoutes from './routes/authRoutes.js';
 import profileRoutes from './routes/profileRoutes.js';
+import matchingRoutes from './routes/matchingRoutes.js';
+import connectionRoutes from './routes/connectionRoutes.js';
+import chatRoutes from './routes/chatRoutes.js';
 
 const app = express();
 
@@ -43,6 +46,15 @@ app.use('/api/auth', verifyApiKey, authRoutes);
 
 // Module B: Student Profile
 app.use('/api/profile', verifyApiKey, profileRoutes);
+
+// Module D: Intelligent Peer Matching & Browse Profiles
+app.use('/api/matches', verifyApiKey, matchingRoutes);
+
+// Module E: Connection Requests
+app.use('/api/connections', verifyApiKey, connectionRoutes);
+
+// Module F: Real-Time Chat (Accepted Connections Only)
+app.use('/api/chat', verifyApiKey, chatRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

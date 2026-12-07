@@ -15,7 +15,7 @@ function HeroSection() {
             Intelligent Peer Learning Partner Matching
           </div>
 
-          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-tight">
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-tight">
             Learn from each other.{' '}
             <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
               Grow together.
@@ -61,7 +61,7 @@ function HeroSection() {
         </div>
 
         {/* Concept Example Card */}
-        <div className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-xl shadow-indigo-100/60 sm:p-8">
+        <div className="rounded-2xl border border-indigo-100 bg-white p-5 shadow-xl shadow-indigo-100/60 sm:p-8">
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">

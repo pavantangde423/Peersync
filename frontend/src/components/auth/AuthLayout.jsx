@@ -26,7 +26,7 @@ function AuthLayout({ title, subtitle, children }) {
 
         <div className="grid overflow-hidden rounded-3xl border border-indigo-100 bg-white shadow-xl shadow-indigo-100/60 lg:grid-cols-5">
           {/* Brand Info Panel */}
-          <div className="flex flex-col justify-between bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-white sm:p-10 lg:col-span-2">
+          <div className="flex flex-col justify-between bg-gradient-to-br from-indigo-600 to-purple-700 p-6 text-white sm:p-10 lg:col-span-2">
             <div>
               <Link to="/" className="inline-flex items-center gap-2.5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
@@ -59,7 +59,7 @@ function AuthLayout({ title, subtitle, children }) {
           </div>
 
           {/* Form Panel */}
-          <div className="p-8 sm:p-10 lg:col-span-3 lg:p-12">
+          <div className="p-6 sm:p-10 lg:col-span-3 lg:p-12">
             <div className="mx-auto max-w-md">
               <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 {title}
