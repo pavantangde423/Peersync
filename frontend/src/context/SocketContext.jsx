@@ -1,10 +1,10 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { io } from 'socket.io-client';
+import { SOCKET_URL } from '../config/api.js';
 import { useAuth } from './AuthContext.jsx';
 
 const SocketContext = createContext(null);
 
-const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
 const API_KEY = import.meta.env.VITE_API_KEY || '';
 
 /**

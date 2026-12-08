@@ -155,4 +155,5 @@ Open `http://localhost:5173` in your browser.
 ---
 
 ## Live Application Link
-- **Status:** *In Development (Module-by-Module)* — Live deployment URL will be added here upon hosting Frontend (e.g., Vercel) and Backend (e.g., Render/Railway).
+- **Frontend (Vercel):** https://peersync-eight.vercel.app/
+- **Backend (Render):** *Set your Render service URL in Vercel `VITE_API_URL` environment variable.*

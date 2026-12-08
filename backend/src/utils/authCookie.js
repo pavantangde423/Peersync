@@ -42,16 +42,24 @@ export const signAuthToken = (userId) => {
 };
 
 /**
+ * Detect whether cookies must use Secure + SameSite=None for cross-origin HTTPS (Vercel <-> Render).
+ */
+const useCrossSiteCookieSettings = () =>
+  process.env.NODE_ENV === 'production' ||
+  Boolean(process.env.RENDER) ||
+  (process.env.CLIENT_URL || '').trim().startsWith('https://');
+
+/**
  * Store the signed JWT inside an HTTP-only cookie to prevent XSS token theft.
  */
 export const setAuthCookie = (res, token) => {
-  const isProduction = process.env.NODE_ENV === 'production';
+  const crossSiteHttps = useCrossSiteCookieSettings();
   const maxAge = parseDurationToMs(process.env.JWT_EXPIRES_IN || '7d');
 
   res.cookie(AUTH_COOKIE_NAME, token, {
     httpOnly: true,
-    secure: isProduction,
-    sameSite: isProduction ? 'none' : 'lax',
+    secure: crossSiteHttps,
+    sameSite: crossSiteHttps ? 'none' : 'lax',
     maxAge,
     path: '/'
   });
@@ -61,12 +69,12 @@ export const setAuthCookie = (res, token) => {
  * Clear the authentication session cookie on logout.
  */
 export const clearAuthCookie = (res) => {
-  const isProduction = process.env.NODE_ENV === 'production';
+  const crossSiteHttps = useCrossSiteCookieSettings();
 
   res.clearCookie(AUTH_COOKIE_NAME, {
     httpOnly: true,
-    secure: isProduction,
-    sameSite: isProduction ? 'none' : 'lax',
+    secure: crossSiteHttps,
+    sameSite: crossSiteHttps ? 'none' : 'lax',
     path: '/'
   });
 };

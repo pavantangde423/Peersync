@@ -1,6 +1,6 @@
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api.js';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 const API_KEY = import.meta.env.VITE_API_KEY;
 
 /**
@@ -24,7 +24,7 @@ export const getApiErrorMessage = (error, fallbackMessage = 'Something went wron
     return error.response.data.message;
   }
   if (error?.message === 'Network Error') {
-    return 'Unable to reach the PeerSync backend server. Make sure it is running on port 5000.';
+    return 'Unable to reach the PeerSync backend server. Please try again in a moment.';
   }
   return error?.message || fallbackMessage;
 };
